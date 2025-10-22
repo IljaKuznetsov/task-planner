@@ -1,0 +1,48 @@
+.inactive {
+    background-color: lightgray;
+}
+.gap {
+    gap: 1em;
+}
+.bigGap {
+    gap: 2em;
+}
+.grow {
+    flex-grow: 1;
+}
+.pre {
+    flex-wrap: nowrap;
+    display: flex;
+    flex-direction: column;
+}
+.smallPadding {
+    padding: 0.5em!important;
+}
+.fullWidth {
+    width: 100%;
+}
+
+.flexColumn {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1em;
+    padding: 1em;
+}
+.flexReverseColumn {
+    display: flex;
+    flex-direction: column-reverse;
+}
+.multilineText {
+    white-space: pre-line;
+}
+.textarea {
+    flex-grow: 1;
+    outline: none;
+    resize: none;
+    border-radius: 0.3em;
+    border-color: darkgray;
+    padding: 0.5em;
+}
+.editingStatusText {
+    text-align: center;
+}

@@ -1,0 +1,38 @@
+.header {
+  --padding: 0.6em;
+  --border-rounded: 0.5em;
+  padding: var(--padding);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0 0.1em 0 gray;
+}
+.header > * {
+  flex-basis: 33%;
+  display: flex;
+}
+
+.logo {
+  padding: calc(var(--padding) / 2) var(--padding);
+  display: flex;
+  gap: var(--padding);
+  font-size: 1.2em;
+  font-family: monospace;
+  border-radius: var(--border-rounded);
+}
+.pages {
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding)
+}
+.end {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.icon {
+  flex-grow: 1;
+  aspect-ratio: 1;
+  border-radius: 100%;
+}

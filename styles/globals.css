@@ -1,0 +1,44 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    color: white;
+    background: black;
+  }
+}
+/* Classes used on timetable page */
+.rdrDay.rdrDayPassive .timetable-page-topBarDatepickerDay {
+  color: darkgray!important;
+}
+.rdrDay:not(.rdrDayPassive) .timetable-page-topBarDatepickerDay {
+  color: blue!important;
+}
+.rdrDay.rdrDayPassive .timetable-page-topBarDatepickerSelectedDay {
+  color: #a4c2a4 !important;
+}
+.rdrDay:not(.rdrDayPassive) .timetable-page-topBarDatepickerSelectedDay {
+  color: green!important;
+}
+.timetable-page-topBarDatepickerSelectedDay {
+  font-weight: 800!important;
+  flex-grow: 1;
+  background-color: whitesmoke;
+}

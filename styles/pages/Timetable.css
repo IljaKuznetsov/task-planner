@@ -1,0 +1,7 @@
+.dx-item.dx-box-item .dx-item.dx-box-item:nth-child(3), .dx-item.dx-box-item .dx-item.dx-box-item:nth-child(4) {
+    display: none!important;
+}
+
+.dx-toolbar-after:has(.dx-toolbar-button.dx-toolbar-menu-container) {
+    display: none!important;
+}

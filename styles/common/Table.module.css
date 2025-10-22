@@ -1,0 +1,43 @@
+.divTable{
+  display: table;
+}
+.divTableRow {
+  display: table-row;
+}
+.divTableColumn {
+  display: table-column;
+}
+.divTableHeading {
+  background-color: #EEE;
+  display: table-header-group;
+}
+.divTableCell, .divTableHead {
+  display: table-cell;
+}
+.divTableColumn {
+  display: table-column;
+}
+.divTableHeading {
+  background-color: #EEE;
+  display: table-header-group;
+  font-weight: bold;
+}
+.divTableFoot {
+  background-color: #EEE;
+  display: table-footer-group;
+  font-weight: bold;
+}
+.divTableBody {
+  display: table-row-group;
+}
+.divColTableBody {
+  display: table-column-group;
+}
+.leftCellContent {
+  width: 100%;
+  padding-right: 0.2em;
+}
+.rightCellContent {
+  width: 100%;
+  padding-left: 0.2em;
+}

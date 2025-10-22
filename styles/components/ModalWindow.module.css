@@ -1,0 +1,55 @@
+.normalTransition {
+    transition: all 1s ease;
+}
+
+.fastTransition {
+    transition: all 0.5s ease;
+}
+
+.veryFastTransition {
+    transition: all 0.25s ease;
+}
+
+.modalContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(128, 128, 128, 0.25);
+    display: flex;
+    flex-flow: column nowrap;
+    z-index: 99;
+    justify-content: center;
+}
+
+.modalContainerMinimized {
+    pointer-events: none;
+    background-color: transparent;
+}
+
+.centeringModalContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.contentContainer {
+    padding: 1em;
+    background-color: white;
+    border-radius: 1em;
+    overflow: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.contentContainerMinimized {
+    margin: 50% !important;
+    overflow: hidden !important;
+    opacity: 0;
+}
+
+.fullscreenContentContainer {
+    flex-grow: 1;
+    margin: 1em;
+    display: flex;
+}

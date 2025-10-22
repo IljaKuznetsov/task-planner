@@ -1,0 +1,43 @@
+.smallModal {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 1em;
+}
+.bigModal {
+    position: fixed;
+    height: calc(100% - 2em);
+    width: calc(100% - 2em);
+    margin: 1em;
+}
+.textarea {
+    flex-grow: 1;
+    outline: none;
+    resize: none;
+    border-radius: 0.3em;
+    border-color: darkgray;
+    padding: 0.5em;
+}
+
+.flex {
+    display: flex
+}
+.flexColumn {
+    display: flex;
+    flex-direction: column;
+}
+.fill {
+    width: 100%;
+    height: 100%;
+}
+.invisible {
+    opacity: 0;
+    pointer-events: none;
+}
+.contentRoot {
+    padding: 1em;
+}
+.gap {
+    gap: 1em;
+}

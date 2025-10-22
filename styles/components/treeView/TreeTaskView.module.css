@@ -1,0 +1,42 @@
+.treeView {
+    flex-grow: 1;
+    min-width: 15em;
+    overflow-wrap: anywhere;
+}
+.rootItem {
+    border-radius: 1em;
+    text-align: center;
+}
+.contentText {
+    align-self: stretch;
+    align-items: center;
+    display: flex;
+}
+.statusIconContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.arrow {
+    transition: transform 2s ease-in-out;
+}
+.openedArrow {
+    rotate: 90deg;
+}
+
+.flex {
+    display: flex;
+}
+.grow {
+    flex-grow: 1;
+}
+.justifyRight {
+    justify-content: right;
+}
+.alignCenter {
+    align-items: center;
+}
+.hidden {
+    visibility: collapse;
+    pointer-events: none;
+}

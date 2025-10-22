@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  username  String    @unique
+  firstName String    @map(name: "first_name")
+  lastName  String    @map(name: "last_name")
+  password  String
+  tasks     Task[]
+  createdAt DateTime  @default(now()) @map(name: "created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map(name: "updated_at")
+  birthday  DateTime? @db.Timestamp(0)
+  taskHierarchy TaskHierarchy[]
+  passwordReset PasswordReset[]
+  @@map(name: "users")
+}
+
+model Task {
+  id          Int             @id @default(autoincrement())
+  title       String
+  description String?
+  status      String
+  start       DateTime?
+  end         DateTime?
+  type        TaskType
+  createdAt   DateTime        @default(now()) @map(name: "created_at")
+  updatedAt   DateTime        @default(now()) @updatedAt @map(name: "updated_at")
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int             //relation scalar field  (used in the `@relation` attribute above)
+  parent      TaskHierarchy[] @relation("parent")
+  children    TaskHierarchy[] @relation("children")
+  @@map(name: "tasks")
+}
+
+model TaskHierarchy {
+  @@id([parentId, childrenId])
+  parent     Task      @relation("parent", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId   Int
+  children   Task      @relation("children", fields: [childrenId], references: [id], onDelete: Cascade)
+  childrenId Int       @unique
+  priority   Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int
+  @@map(name: "task_hierarchy")
+}
+
+enum TaskType {
+    CHECK
+    TREE
+    TIMELINE
+}
+
+model PasswordReset {
+  token     String   @id @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  @@map(name: "password_resets")
+}
